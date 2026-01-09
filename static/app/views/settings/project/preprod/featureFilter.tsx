@@ -1,6 +1,6 @@
 import {useState} from 'react';
 
-import {Flex, Stack} from 'sentry/components/core/layout';
+import {Stack} from 'sentry/components/core/layout';
 import {Text} from 'sentry/components/core/text';
 import Panel from 'sentry/components/panels/panel';
 import PanelBody from 'sentry/components/panels/panelBody';
@@ -9,7 +9,10 @@ import {PreprodBuildsTable} from 'sentry/components/preprod/preprodBuildsTable';
 import {t} from 'sentry/locale';
 import {useApiQuery} from 'sentry/utils/queryClient';
 import useOrganization from 'sentry/utils/useOrganization';
-import PreprodBuildsSearchBar from 'sentry/views/preprod/components/buildsSearchBar';
+import {
+  AVAILABLE_BEFORE_PROCESSING_BUILD_FIELDS,
+  PreprodBuildsSearchBar,
+} from 'sentry/views/preprod/components/buildsSearchBar';
 import type {BuildDetailsApiResponse} from 'sentry/views/preprod/types/buildDetailsTypes';
 import {useProjectSettingsOutlet} from 'sentry/views/settings/project/projectSettingsLayout';
 
@@ -21,9 +24,15 @@ interface FeatureFilterProps {
   settingsKey: string;
   successMessage: string;
   title: string;
+  children?: React.ReactNode;
 }
 
-export function FeatureFilter({title, successMessage, settingsKey}: FeatureFilterProps) {
+export function FeatureFilter({
+  title,
+  successMessage,
+  settingsKey,
+  children,
+}: FeatureFilterProps) {
   const organization = useOrganization();
   const {project} = useProjectSettingsOutlet();
   const [query, setQuery] = useFeatureFilter(project, settingsKey, successMessage);
@@ -51,20 +60,20 @@ export function FeatureFilter({title, successMessage, settingsKey}: FeatureFilte
     <Panel>
       <PanelHeader>{title}</PanelHeader>
       <PanelBody>
-        <Stack gap="md" style={{padding: '16px'}}>
+        <Stack gap="lg" style={{padding: '16px'}}>
+          {children}
           <Text size="sm" variant="muted">
             {t(
               'Configure a filter to match specific builds. This feature will only apply to new builds that match the filter.'
             )}
           </Text>
 
-          <Flex gap="sm">
-            <PreprodBuildsSearchBar
-              query={localQuery}
-              onChange={setLocalQuery}
-              onSearch={setQuery}
-            />
-          </Flex>
+          <PreprodBuildsSearchBar
+            query={localQuery}
+            onChange={setLocalQuery}
+            onSearch={setQuery}
+            fields={AVAILABLE_BEFORE_PROCESSING_BUILD_FIELDS}
+          />
 
           <Text size="sm" variant="muted">
             {t('These recent builds match your current filter criteria.')}

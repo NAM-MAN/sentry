@@ -29,12 +29,13 @@ type DisplayOptionsProps = {
 type Props = {
   disabled?: boolean;
   displayOptions?: DisplayOptionsProps;
+  fields?: BuildFields[];
   onChange?: (query: string) => void;
   onSearch?: (query: string) => void;
   query?: string;
 };
 
-enum BuildFields {
+export enum BuildFields {
   APP_ID = 'app_id',
   APP_NAME = 'app_name',
   BUNDLE_ID = 'bundle_id',
@@ -44,9 +45,19 @@ enum BuildFields {
   BUILD_NUMBER = 'build_number',
   DOWNLOAD_SIZE = 'download_size',
   INSTALL_SIZE = 'install_size',
+  BUILD_CONFIGURATION = 'build_configuration',
+  BRANCH = 'branch',
+  PLATFORM = 'platform',
+  REPO = 'repo',
+  PR_NUMBER = 'pr_number',
+  SHA = 'sha',
+  BASE_SHA = 'base_sha',
+  INSTALLABLE = 'installable',
+  IS = 'is',
+  HAS = 'has',
 }
 
-const BUILD_FIELDS = [
+const ALL_BUILD_FIELDS = [
   BuildFields.APP_ID,
   BuildFields.APP_NAME,
   BuildFields.BUNDLE_ID,
@@ -56,6 +67,34 @@ const BUILD_FIELDS = [
   BuildFields.BUILD_NUMBER,
   BuildFields.DOWNLOAD_SIZE,
   BuildFields.INSTALL_SIZE,
+  BuildFields.BUILD_CONFIGURATION,
+  BuildFields.BRANCH,
+  BuildFields.PLATFORM,
+  BuildFields.REPO,
+  BuildFields.PR_NUMBER,
+  BuildFields.SHA,
+  BuildFields.BASE_SHA,
+  BuildFields.INSTALLABLE,
+  BuildFields.IS,
+  BuildFields.HAS,
+];
+
+export const AVAILABLE_BEFORE_PROCESSING_BUILD_FIELDS = [
+  BuildFields.APP_ID,
+  BuildFields.APP_NAME,
+  BuildFields.BUNDLE_ID,
+  BuildFields.PACKAGE_NAME,
+  BuildFields.BUILD_VERSION,
+  BuildFields.BUILD_NUMBER,
+  BuildFields.BUILD_CONFIGURATION,
+  BuildFields.BRANCH,
+  BuildFields.PLATFORM,
+  BuildFields.REPO,
+  BuildFields.PR_NUMBER,
+  BuildFields.SHA,
+  BuildFields.BASE_SHA,
+  BuildFields.IS,
+  BuildFields.HAS,
 ];
 
 const BUILD_FIELD_DEFINITIONS: Record<BuildFields, FieldDefinition> = {
@@ -104,15 +143,67 @@ const BUILD_FIELD_DEFINITIONS: Record<BuildFields, FieldDefinition> = {
     kind: FieldKind.FIELD,
     valueType: FieldValueType.SIZE,
   },
+  [BuildFields.BUILD_CONFIGURATION]: {
+    desc: t('Build configuration (e.g. Debug, Release)'),
+    kind: FieldKind.FIELD,
+    valueType: FieldValueType.STRING,
+  },
+  [BuildFields.BRANCH]: {
+    desc: t('Git branch name'),
+    kind: FieldKind.FIELD,
+    valueType: FieldValueType.STRING,
+  },
+  [BuildFields.PLATFORM]: {
+    desc: t('Platform (ios, android)'),
+    kind: FieldKind.FIELD,
+    valueType: FieldValueType.STRING,
+  },
+  [BuildFields.REPO]: {
+    desc: t('Git repository name'),
+    kind: FieldKind.FIELD,
+    valueType: FieldValueType.STRING,
+  },
+  [BuildFields.PR_NUMBER]: {
+    desc: t('Pull request number'),
+    kind: FieldKind.FIELD,
+    valueType: FieldValueType.INTEGER,
+  },
+  [BuildFields.SHA]: {
+    desc: t('Git commit SHA'),
+    kind: FieldKind.FIELD,
+    valueType: FieldValueType.STRING,
+  },
+  [BuildFields.BASE_SHA]: {
+    desc: t('Base git commit SHA'),
+    kind: FieldKind.FIELD,
+    valueType: FieldValueType.STRING,
+  },
+  [BuildFields.INSTALLABLE]: {
+    desc: t('Whether the build is installable'),
+    kind: FieldKind.FIELD,
+    valueType: FieldValueType.BOOLEAN,
+  },
+  [BuildFields.HAS]: {
+    desc: t('Determines if field exists for this build'),
+    kind: FieldKind.FIELD,
+    valueType: FieldValueType.STRING,
+    allowWildcard: false,
+  },
+  [BuildFields.IS]: {
+    desc: t('The properties of a build (i.e. installable)'),
+    kind: FieldKind.FIELD,
+    valueType: FieldValueType.STRING,
+    allowWildcard: false,
+  },
 };
 
 function fieldDefinitionGetter(key: string): FieldDefinition | null {
   return BUILD_FIELD_DEFINITIONS[key as BuildFields] ?? null;
 }
 
-function getFilterKeys(): TagCollection {
+function getFilterKeys(fields: BuildFields[]): TagCollection {
   return Object.fromEntries(
-    BUILD_FIELDS.map(key => [
+    fields.map(key => [
       key,
       {
         key,
@@ -123,17 +214,20 @@ function getFilterKeys(): TagCollection {
   );
 }
 
-export default function PreprodBuildsSearchBar({
+export function PreprodBuildsSearchBar({
   onChange,
   onSearch,
   query,
   disabled,
   displayOptions,
+  fields,
 }: Props) {
   const organization = useOrganization();
   const api = useApi();
 
-  const filterKeys = useMemo(getFilterKeys, []);
+  const ourFields = fields ?? ALL_BUILD_FIELDS;
+
+  const filterKeys = useMemo(() => getFilterKeys(ourFields), [ourFields]);
 
   const getTagValues = useCallback<GetTagValues>(
     (tag, search) => {
