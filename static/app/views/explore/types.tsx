@@ -5,6 +5,7 @@ export enum TraceItemDataset {
   SPANS = 'spans',
   UPTIME_RESULTS = 'uptime_results',
   TRACEMETRICS = 'tracemetrics',
+  REPLAYS = 'replays',
 }
 
 export interface UseTraceItemAttributeBaseProps {
