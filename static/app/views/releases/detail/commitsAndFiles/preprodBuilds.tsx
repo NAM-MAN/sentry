@@ -21,10 +21,9 @@ import {useLocation} from 'sentry/utils/useLocation';
 import useOrganization from 'sentry/utils/useOrganization';
 import {useParams} from 'sentry/utils/useParams';
 import {formatVersion} from 'sentry/utils/versions/formatVersion';
-import PreprodBuildsSearchBar from 'sentry/views/preprod/components/preprodBuildsSearchBar';
+import {PreprodBuildsSearchBar} from 'sentry/views/preprod/components/buildsSearchBar';
 import {usePreprodBuildsAnalytics} from 'sentry/views/preprod/hooks/usePreprodBuildsAnalytics';
 import type {BuildDetailsApiResponse} from 'sentry/views/preprod/types/buildDetailsTypes';
-import type {ListBuildsApiResponse} from 'sentry/views/preprod/types/listBuildsTypes';
 import {ReleaseContext} from 'sentry/views/releases/detail';
 
 import {PreprodOnboarding} from './preprodOnboarding';
@@ -95,19 +94,12 @@ export default function PreprodBuilds() {
     error: buildsError,
     refetch,
     getResponseHeader,
-  }: UseApiQueryResult<
-    ListBuildsApiResponse,
-    RequestError
-  > = useApiQuery<ListBuildsApiResponse>(
-    [
-      `/organizations/${organization.slug}/preprodartifacts/list-builds/`,
-      {query: queryParams},
-    ],
-    {
-      staleTime: 0,
-      enabled: !!projectSlug && !!params.release,
-    }
-  );
+  }: UseApiQueryResult<BuildDetailsApiResponse[], RequestError> = useApiQuery<
+    BuildDetailsApiResponse[]
+  >([`/organizations/${organization.slug}/builds/`, {query: queryParams}], {
+    staleTime: 0,
+    enabled: !!projectSlug && !!params.release,
+  });
 
   const handleSearch = (query: string) => {
     setLocalSearchQuery(query);
@@ -127,7 +119,7 @@ export default function PreprodBuilds() {
     [location]
   );
 
-  const builds = buildsData?.builds || [];
+  const builds = buildsData ?? [];
   const pageLinks = getResponseHeader?.('Link') || null;
 
   const hasSearchQuery = !!urlSearchQuery?.trim();

@@ -16,9 +16,9 @@ import {useApiQuery, type UseApiQueryResult} from 'sentry/utils/queryClient';
 import type RequestError from 'sentry/utils/requestError/requestError';
 import {useLocation} from 'sentry/utils/useLocation';
 import {useNavigate} from 'sentry/utils/useNavigate';
-import PreprodBuildsSearchBar from 'sentry/views/preprod/components/preprodBuildsSearchBar';
+import {PreprodBuildsSearchBar} from 'sentry/views/preprod/components/buildsSearchBar';
 import {usePreprodBuildsAnalytics} from 'sentry/views/preprod/hooks/usePreprodBuildsAnalytics';
-import type {ListBuildsApiResponse} from 'sentry/views/preprod/types/listBuildsTypes';
+import type {BuildDetailsApiResponse} from 'sentry/views/preprod/types/buildDetailsTypes';
 
 type Props = {
   organization: Organization;
@@ -67,19 +67,12 @@ export default function MobileBuilds({organization, selectedProjectIds}: Props) 
     error: buildsError,
     refetch,
     getResponseHeader,
-  }: UseApiQueryResult<
-    ListBuildsApiResponse,
-    RequestError
-  > = useApiQuery<ListBuildsApiResponse>(
-    [
-      `/organizations/${organization.slug}/preprodartifacts/list-builds/`,
-      {query: buildsQueryParams},
-    ],
-    {
-      staleTime: 0,
-      enabled: selectedProjectIds.length > 0,
-    }
-  );
+  }: UseApiQueryResult<BuildDetailsApiResponse[], RequestError> = useApiQuery<
+    BuildDetailsApiResponse[]
+  >([`/organizations/${organization.slug}/builds/`, {query: buildsQueryParams}], {
+    staleTime: 0,
+    enabled: selectedProjectIds.length > 0,
+  });
 
   const handleSearch = useCallback(
     (query: string) => {
@@ -101,7 +94,7 @@ export default function MobileBuilds({organization, selectedProjectIds}: Props) 
     [location, navigate]
   );
 
-  const builds = buildsData?.builds ?? [];
+  const builds = buildsData ?? [];
   const pageLinks = getResponseHeader?.('Link') ?? undefined;
   const hasSearchQuery = !!searchQuery?.trim();
   const showProjectColumn = selectedProjectIds.length > 1;

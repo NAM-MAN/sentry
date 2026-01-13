@@ -2,7 +2,6 @@ import {useState} from 'react';
 import styled from '@emotion/styled';
 
 import {Alert} from '@sentry/scraps/alert';
-import {InputGroup} from '@sentry/scraps/input/inputGroup';
 import {Stack} from '@sentry/scraps/layout';
 import {Flex} from '@sentry/scraps/layout/flex';
 import {Radio} from '@sentry/scraps/radio';
@@ -19,7 +18,6 @@ import {
   IconCommit,
   IconDownload,
   IconMobile,
-  IconSearch,
   IconTag,
 } from 'sentry/icons';
 import {IconBranch} from 'sentry/icons/iconBranch';
@@ -36,12 +34,12 @@ import useApi from 'sentry/utils/useApi';
 import {useNavigate} from 'sentry/utils/useNavigate';
 import useOrganization from 'sentry/utils/useOrganization';
 import {useParams} from 'sentry/utils/useParams';
+import {PreprodBuildsSearchBar} from 'sentry/views/preprod/components/buildsSearchBar';
 import {
   BuildDetailsState,
   isSizeInfoCompleted,
   type BuildDetailsApiResponse,
 } from 'sentry/views/preprod/types/buildDetailsTypes';
-import type {ListBuildsApiResponse} from 'sentry/views/preprod/types/listBuildsTypes';
 import {getCompareBuildPath} from 'sentry/views/preprod/utils/buildLinkUtils';
 import {
   formattedPrimaryMetricDownloadSize,
@@ -90,12 +88,9 @@ export function SizeCompareSelectionContent({
     ...(projectId && {project: projectId}),
   };
 
-  const buildsQuery: UseApiQueryResult<ListBuildsApiResponse, RequestError> =
-    useApiQuery<ListBuildsApiResponse>(
-      [
-        `/organizations/${organization.slug}/preprodartifacts/list-builds/`,
-        {query: queryParams},
-      ],
+  const buildsQuery: UseApiQueryResult<BuildDetailsApiResponse[], RequestError> =
+    useApiQuery<BuildDetailsApiResponse[]>(
+      [`/organizations/${organization.slug}/builds/`, {query: queryParams}],
       {
         staleTime: 0,
         enabled: !!projectId,
@@ -161,15 +156,15 @@ export function SizeCompareSelectionContent({
         }}
       />
 
-      <InputGroup>
-        <InputGroup.LeadingItems disablePointerEvents>
-          <IconSearch />
-        </InputGroup.LeadingItems>
-        <InputGroup.Input
-          placeholder={t('Search builds')}
-          value={searchQuery}
-          onChange={e => {
-            setSearchQuery(e.target.value);
+      <Flex
+        align={{xs: 'stretch', sm: 'center'}}
+        direction={{xs: 'column', sm: 'row'}}
+        gap="md"
+        wrap="wrap"
+      >
+        <PreprodBuildsSearchBar
+          onSearch={query => {
+            setSearchQuery(query);
             // Clear cursor when search query changes to avoid pagination issues
             if (cursor) {
               navigate(
@@ -182,8 +177,10 @@ export function SizeCompareSelectionContent({
               );
             }
           }}
+          query={searchQuery}
+          disabled={buildsQuery.isLoading}
         />
-      </InputGroup>
+      </Flex>
 
       {buildsQuery.isLoading && <LoadingIndicator />}
       {buildsQuery.isError && (
@@ -191,7 +188,7 @@ export function SizeCompareSelectionContent({
       )}
       {buildsQuery.data && (
         <Stack gap="md">
-          {buildsQuery.data.builds.map(build => {
+          {buildsQuery.data.map(build => {
             if (build.id === headBuildDetails.id) {
               return null;
             }
