@@ -3,6 +3,8 @@ import logging
 
 logger = logging.getLogger("sentry.similarity")
 
+# TODO: This is the old stuff, right?
+
 
 def get_application_chunks(exception):
     """\

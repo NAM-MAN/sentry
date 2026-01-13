@@ -194,6 +194,7 @@ def _strip_event_data_with_allowlist(
     return stripped_data
 
 
+# TODO: look here
 def _strip_frames(
     frames: Sequence[MutableMapping[str, Any]], sdk_crash_detector: SDKCrashDetector
 ) -> Sequence[Mapping[str, Any]]:
@@ -210,6 +211,8 @@ def _strip_frames(
     """
 
     def strip_frame(frame: MutableMapping[str, Any]) -> MutableMapping[str, Any]:
+        raise Exception("sdk crash detection strip frames")
+
         if sdk_crash_detector.is_sdk_frame(frame):
             frame["in_app"] = True
 

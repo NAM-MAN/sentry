@@ -133,6 +133,7 @@ def convert_android_methods_to_jvm_frames(methods: list[dict[str, Any]]) -> list
 
 
 def _merge_jvm_frame_and_android_method(f: dict[str, Any], m: dict[str, Any]) -> None:
+    # TODO: Figure out what m and f stand for and give them better names
     m["class_name"] = f["module"]
     m["data"] = {"deobfuscation_status": "deobfuscated"}
     m["name"] = f["function"]
@@ -142,7 +143,10 @@ def _merge_jvm_frame_and_android_method(f: dict[str, Any], m: dict[str, Any]) ->
         m["source_file"] = f["filename"]
     if "lineno" in f and f["lineno"] != 0:
         m["source_line"] = f["lineno"]
+    # TODO: look here
     if "in_app" in f:
+        # raise Exception("java processing symbolicated in-app")
+
         m["in_app"] = f["in_app"]
 
 

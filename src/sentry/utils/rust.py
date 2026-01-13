@@ -134,6 +134,9 @@ def frame_from_match(match, last_addr):
     symbol = strip_symbol(match.group("symbol"))
     function = demangle_rust(symbol)
 
+    # TODO: look here
+    raise Exception("rust utils in-app")
+
     frame = {
         "function": function,
         "in_app": not matches_frame(function, SYSTEM_FRAMES),

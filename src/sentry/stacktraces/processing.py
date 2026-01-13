@@ -299,7 +299,7 @@ def normalize_stacktraces_for_grouping(
     data: MutableMapping[str, Any], grouping_config: StrategyConfiguration | None = None
 ) -> None:
     """
-    Applies grouping enhancement rules and ensure in_app is set on all frames.
+    Applies grouping enhancement rules and ensure `in_app` is set on all frames.
     This also trims functions and pulls query strings off of filenames if necessary.
     """
 
@@ -336,6 +336,8 @@ def normalize_stacktraces_for_grouping(
                 orig_in_app = get_path(frame, "data", "orig_in_app")
                 if orig_in_app is not None:
                     frame["in_app"] = None if orig_in_app == -1 else bool(orig_in_app)
+
+                # TODO: Here's where we're setting the client source
 
                 # Track the incoming `in_app` value, before we make any changes. This is different
                 # from the `orig_in_app` value which may be set by
@@ -535,9 +537,8 @@ def get_crash_frame_from_event_data(data, frame_filter=None):
     for frame in reversed(frames or ()):
         if frame is None:
             continue
-        if frame_filter is not None:
-            if not frame_filter(frame):
-                continue
+        if frame_filter is not None and not frame_filter(frame):
+            continue
         if frame.get("in_app"):
             return frame
         if default is None:

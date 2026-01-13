@@ -3,6 +3,7 @@ import re
 from sentry.utils.safe import get_path
 
 
+# TODO: look here
 def strip_frame(frame):
     if frame:
         frame = {

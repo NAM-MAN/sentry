@@ -331,6 +331,7 @@ def get_source_link_for_frame(frame: Frame) -> str | None:
     return source_link
 
 
+# TODO: See where this is used and if this is a good place to set the source of the change
 def set_in_app(frame: dict[str, Any], value: bool) -> None:
     """Set the value of in_app in the frame to the given value."""
     orig_in_app = frame.get("in_app")

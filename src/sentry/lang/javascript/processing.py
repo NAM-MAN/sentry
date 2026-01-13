@@ -65,8 +65,11 @@ def _merge_frame(new_frame, symbolicated):
             frame_meta["symbolicated"] = data["symbolicated"]
     if symbolicated.get("module"):
         new_frame["module"] = symbolicated["module"]
+    # TODO: Look here
     if symbolicated.get("in_app") is not None:
         new_frame["in_app"] = symbolicated["in_app"]
+        raise Exception("javascript processing symbolicated in-app")
+
     # if symbolicated.get("status"):
     # NOTE: We don't need this currently, and it's not clear whether we'll use it at all.
     # frame_meta["symbolicator_status"] = symbolicated["status"]
@@ -206,7 +209,9 @@ def _is_built_in(abs_path, platform):
 def _normalize_nonhandled_frame(frame, data):
     abs_path = frame.get("abs_path")
 
+    # TODO: look here
     if abs_path and (_is_native_frame(abs_path) or _is_built_in(abs_path, data.get("platform"))):
+        raise Exception("javascript processing native and built-in non-in-app")
         frame["in_app"] = False
 
     return frame
@@ -297,7 +302,10 @@ def process_js_stacktraces(symbolicator: Symbolicator, data: Any) -> Any:
 
             merged_frame = _merge_frame(sinfo_frame, complete_frame)
 
+            # TODO: look here
             # Apply is_in_app logic after merging frame data
+            raise Exception("javascript processing merge frame in-app")
+
             in_app = is_in_app(merged_frame)
             if in_app is not None:
                 merged_frame["in_app"] = in_app

@@ -64,7 +64,9 @@ def _merge_frame(new_frame: dict[str, Any], symbolicated: dict[str, Any]) -> Non
         new_frame["lineno"] = symbolicated["lineno"]
     if symbolicated.get("module"):
         new_frame["module"] = symbolicated["module"]
+    # TODO: Look here
     if symbolicated.get("in_app") is not None:
+        raise Exception("java processing symbolicated in-app")
         new_frame["in_app"] = symbolicated["in_app"]
 
     if symbolicated.get("pre_context"):
@@ -78,6 +80,8 @@ def _merge_frame(new_frame: dict[str, Any], symbolicated: dict[str, Any]) -> Non
     # so we mark them as not in app.
     if symbolicated.get("method_synthesized"):
         new_frame["method_synthesized"] = True
+        # TODO: Look here
+        raise Exception("java processing synthesized in-app")
         new_frame["in_app"] = False
 
 
