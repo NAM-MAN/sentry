@@ -185,3 +185,167 @@ class WorkflowEngineExamples:
             response_only=True,
         )
     ]
+
+    GET_WORKFLOW = [
+        OpenApiExample(
+            "Fetch a Workflow",
+            value={
+                "id": "2957581",
+                "name": "My Workflow",
+                "organizationId": "1",
+                "createdBy": "2787837",
+                "dateCreated": "2026-01-14T20:08:32.273220Z",
+                "dateUpdated": "2026-01-14T20:08:32.273209Z",
+                "triggers": {
+                    "id": "6735377",
+                    "organizationId": "1",
+                    "logicType": "any-short",
+                    "conditions": [
+                        {
+                            "id": "10501219",
+                            "type": "first_seen_event",
+                            "comparison": True,
+                            "conditionResult": True,
+                        },
+                        {
+                            "id": "10501220",
+                            "type": "issue_resolved_trigger",
+                            "comparison": True,
+                            "conditionResult": True,
+                        },
+                        {
+                            "id": "10501221",
+                            "type": "reappeared_event",
+                            "comparison": True,
+                            "conditionResult": True,
+                        },
+                        {
+                            "id": "10501222",
+                            "type": "regression_event",
+                            "comparison": True,
+                            "conditionResult": True,
+                        },
+                    ],
+                    "actions": [],
+                },
+                "actionFilters": [
+                    {
+                        "id": "6735378",
+                        "organizationId": "1",
+                        "logicType": "any-short",
+                        "conditions": [
+                            {
+                                "id": "10501223",
+                                "type": "issue_priority_deescalating",
+                                "comparison": True,
+                                "conditionResult": True,
+                            }
+                        ],
+                        "actions": [
+                            {
+                                "id": "7654195",
+                                "type": "slack",
+                                "integrationId": "1",
+                                "data": {},
+                                "config": {
+                                    "targetType": "specific",
+                                    "targetDisplay": "@jane-doe",
+                                    "targetIdentifier": "ABCDE123456",
+                                },
+                                "status": "active",
+                            }
+                        ],
+                    }
+                ],
+                "environment": None,
+                "config": {"frequency": 1440},
+                "detectorIds": ["6239232"],
+                "enabled": True,
+                "lastTriggered": None,
+            },
+            status_codes=["200"],
+            response_only=True,
+        )
+    ]
+
+    UPDATE_WORKFLOW = [
+        OpenApiExample(
+            "Update a Workflow",
+            value={
+                "id": "2957581",
+                "name": "My Updated Workflow",
+                "organizationId": "1",
+                "createdBy": "2787837",
+                "dateCreated": "2026-01-14T20:08:32.273220Z",
+                "dateUpdated": "2026-01-14T21:59:45.609912Z",
+                "triggers": {
+                    "id": "6735377",
+                    "organizationId": "1",
+                    "logicType": "any-short",
+                    "conditions": [
+                        {
+                            "id": "10501219",
+                            "type": "first_seen_event",
+                            "comparison": True,
+                            "conditionResult": True,
+                        },
+                        {
+                            "id": "10501220",
+                            "type": "issue_resolved_trigger",
+                            "comparison": True,
+                            "conditionResult": True,
+                        },
+                        {
+                            "id": "10501221",
+                            "type": "reappeared_event",
+                            "comparison": True,
+                            "conditionResult": True,
+                        },
+                        {
+                            "id": "10501222",
+                            "type": "regression_event",
+                            "comparison": True,
+                            "conditionResult": True,
+                        },
+                    ],
+                    "actions": [],
+                },
+                "actionFilters": [
+                    {
+                        "id": "6735378",
+                        "organizationId": "1",
+                        "logicType": "any-short",
+                        "conditions": [
+                            {
+                                "id": "10501223",
+                                "type": "issue_priority_deescalating",
+                                "comparison": True,
+                                "conditionResult": True,
+                            }
+                        ],
+                        "actions": [
+                            {
+                                "id": "7654195",
+                                "type": "slack",
+                                "integrationId": "1",
+                                "data": {},
+                                "config": {
+                                    "targetType": "specific",
+                                    "targetDisplay": "@jane-doe",
+                                    "targetIdentifier": "ABCDE123456",
+                                },
+                                "status": "active",
+                            }
+                        ],
+                    }
+                ],
+                "environment": None,
+                "config": {"frequency": 1440},
+                "detectorIds": ["6239232"],
+                "enabled": True,
+                "lastTriggered": None,
+            },
+            status_codes=["200"],
+            response_only=True,
+        )
+    ]
