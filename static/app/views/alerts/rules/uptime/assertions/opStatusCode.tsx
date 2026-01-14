@@ -29,7 +29,12 @@ export function AssertionOpStatusCode({
   const selectedOption = statusCodeOptions.find(opt => opt.value === value.operator.cmp);
 
   return (
-    <OpContainer label={t('Status Code')} onRemove={onRemove} inputId={inputId}>
+    <OpContainer
+      label={t('Status Code')}
+      onRemove={onRemove}
+      inputId={inputId}
+      op={value}
+    >
       <InputGroup>
         <InputGroup.LeadingItems>
           <CompactSelect
