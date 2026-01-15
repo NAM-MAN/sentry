@@ -200,7 +200,13 @@ class CustomFingerprintVariant(BaseVariant):
 
     @property
     def key(self) -> str:
-        return "built_in_fingerprint" if self.is_built_in else "custom_fingerprint"
+        matched_rule = self.fingerprint_info.get("matched_rule")
+        if matched_rule:
+            prefix = "built_in" if matched_rule.get("is_builtin") else "custom_server"
+        else:
+            prefix = "custom_client"
+
+        return f"{prefix}_fingerprint"
 
     def get_hash(self) -> str | None:
         return hash_from_values(self.values)
