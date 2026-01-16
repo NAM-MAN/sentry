@@ -1,7 +1,10 @@
 {
   "codeConnect": {
-    "include": ["/**/*.{tsx,jsx}"],
+    "include": ["static/app/components/core/**/*.{tsx,jsx}"],
     "label": "React",
-    "interactiveSetupFigmaFileUrl": "https://www.figma.com/design/eTJz6aPgudMY9E6mzyZU0B/%F0%9F%90%A6-Components?node-id=8157-12490&p=f&t=boeFn5xr6XF6ljEJ-0"
+    "interactiveSetupFigmaFileUrl": "https://www.figma.com/design/eTJz6aPgudMY9E6mzyZU0B/%F0%9F%90%A6-Components?node-id=8157-12490&p=f&t=boeFn5xr6XF6ljEJ-0",
+    "paths": {
+      "@sentry/scraps": "static/app/components/core"
+    }
   }
 }
