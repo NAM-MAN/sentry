@@ -107,7 +107,8 @@ const noRenderHookArrowFunction = {
 
                   if (!hasInitialProps) {
                     // Add initialProps to the object
-                    const lastProp = secondArg.properties[secondArg.properties.length - 1];
+                    const lastProp =
+                      secondArg.properties[secondArg.properties.length - 1];
                     return [
                       fixer.replaceText(firstArg, hookName),
                       lastProp

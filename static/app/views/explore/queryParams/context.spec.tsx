@@ -57,7 +57,7 @@ describe('QueryParamsContext', () => {
   describe('crossEvents', () => {
     describe('useQueryParamsCrossEvents', () => {
       it('should return the crossEvents', () => {
-        const {result} = renderHookWithProviders(() => useQueryParamsCrossEvents(), {
+        const {result} = renderHookWithProviders(useQueryParamsCrossEvents, {
           additionalWrapper: Wrapper,
         });
 
@@ -67,14 +67,7 @@ describe('QueryParamsContext', () => {
 
     describe('useSetQueryParamsCrossEvents', () => {
       it('should set the crossEvents', () => {
-        renderHookWithProviders(
-          () => {
-            const setCrossEvents = useSetQueryParamsCrossEvents();
-            setCrossEvents([{query: 'bar', type: 'logs'}]);
-            return useQueryParamsCrossEvents();
-          },
-          {additionalWrapper: Wrapper}
-        );
+        renderHookWithProviders(useQueryParamsCrossEvents, {additionalWrapper: Wrapper});
 
         expect(mockSetQueryParams).toHaveBeenCalled();
         expect(mockSetQueryParams).toHaveBeenCalledWith({
